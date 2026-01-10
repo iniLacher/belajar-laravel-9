@@ -8,15 +8,15 @@ use Tests\TestCase;
 
 class ContohTest extends TestCase
 {
-    /**
-     * A basic feature test example.
-     *
-     * @return void
-     */
-    public function test_example()
-    {
-        $response = $this->get('/');
+   public function testContohConfig() {
+    $authorFirst = config('contoh.author.first');
+    $authorLast = config('contoh.author.last');
+    $email = config('contoh.email');
+    $umur = config('contoh.umur');
 
-        $response->assertStatus(200);
-    }
+    self::assertEquals('king', $authorFirst);
+    self::assertEquals('abdi', $authorLast);
+    self::assertEquals('kingabdi@example.com', $email);
+    self::assertEquals(21, $umur);
+   }
 }
