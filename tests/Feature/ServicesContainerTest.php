@@ -2,12 +2,17 @@
 
 namespace Tests\Feature;
 
+
+
 use App\Data\Car;
+use App\Data\Bar;
 use App\Data\Person;
 use App\Data\Foo;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
+use App\Services\HelloServices;
+use App\Services\HelloServicesIndonesia;
 
 class ServicesContainerTest extends TestCase
 {
@@ -50,5 +55,32 @@ class ServicesContainerTest extends TestCase
         $car2 = $this->app->make(Car::class);
         self::assertEquals("Honda", $car1->brand);
         self::assertEquals("Honda", $car2->brand);
+    }
+
+    public function testDepedencyInjection() {
+
+        $this->app->singleton(Foo::class, function($app) {
+            return new Foo();
+        }); 
+
+        $this->app->singleton(Bar::class, function($app) {
+            return new Bar($this->app->make(Foo::class));
+        });
+        $foo = $this->app->make(Foo::class);
+        $bar1 = $this->app->make(Bar::class);
+        $bar2 = $this->app->make(Bar::class);
+
+        self::assertSame($foo, $bar1->foo);
+        self::assertSame($bar1, $bar2);
+    }
+
+
+    public function testIterfaceToClass() {
+        $this->app->singleton(HelloServices::class, HelloServicesIndonesia::class);
+
+        // cara ke-dua ->> $this->app->bind(HelloServices::class, function($app) {return new HelloServicesIndonesia()});    
+
+        $helloService = $this->app->make(HelloServices::class);
+        self::assertEquals("Hello King", $helloService->hello("King"));
     }
 }
