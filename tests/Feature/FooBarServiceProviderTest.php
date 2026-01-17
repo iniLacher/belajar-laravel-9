@@ -42,4 +42,8 @@ class FooBarServiceProviderTest extends TestCase
         self::assertEquals('Hello KING', $helloservice1->hello('KING'));
     }
 
+    public function testEmpty () {
+        self::assertTrue(true);
+    }
+
 }
