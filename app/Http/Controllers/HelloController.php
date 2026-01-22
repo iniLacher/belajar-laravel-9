@@ -13,7 +13,15 @@ class HelloController extends Controller
     }
 
 
-    public function hello($name) {
+    public function hello(Request $request, string $name): string {
+        $request->path();
         return $this->helloService->hello($name);
+    }
+
+    public function request(Request $request) {
+      return $request->path() .PHP_EOL.
+             $request->url() .PHP_EOL.
+             $request->method() .PHP_EOL.
+             $request->header('User-Agent') .PHP_EOL;
     }
 }

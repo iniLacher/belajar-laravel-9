@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
+use App\Http\Controllers\InputController;
 
 /*
 |--------------------------------------------------------------------------
@@ -69,22 +70,25 @@ Route::get('/name/{name}', function($name) {
     return "Name : " . $name;
 })->name('name.detail');
 
-// Route pertama - TETAP (ini yang punya nama)
 Route::get('/product/{id}', function($id) {
     return "Product id : " . $id;
 })->name('product.detail');
 
-// Route kedua - GANTI PATH-nya biar gak duplicate
 Route::get('/product-link/{id}', function($id){
-    $link = route('product.detail', ['id' => $id]); // Parameter pakai 'id'
+    $link = route('product.detail', ['id' => $id]);
     return "Product id : $id, link : $link";
 });
 
-// Route ketiga - GANTI PATH-nya juga
 Route::get('/redirect-prod/{id}', function($id){
-    $link = route('product.detail', ['id' => $id]); // Parameter pakai 'id'
+    $link = route('product.detail', ['id' => $id]);
     return "Product id : $id, link : $link";
 });
 
+Route::get('/hello-controller/request', [HelloController::class, 'request']);
+Route::get('/hello-controller/{name}', [HelloController::class, 'hello']);
 
-Route::get('/helloController/{name}', [HelloController::class, 'hello']);
+Route::get('/input/hello', [InputController::class, 'input']);
+Route::post('/input/hello', [InputController::class, 'input']);
+Route::post('/input/hello/last', [InputController::class, 'helloFirstName']);
+Route::post('/input/hello/input', [InputController::class, 'helloInput']);
+Route::post('/input/hello/array', [InputController::class, 'helloArray']);
