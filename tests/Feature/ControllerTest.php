@@ -68,5 +68,64 @@ class ControllerTest extends TestCase
                 ],
                 ]])
             ->assertSeeText('Samsung')->assertSeeText('Iphone')->assertSeeText('Redmi');
+    }    
+    
+    public function testInputType(){
+        $this
+            ->post('/input/input-type', [
+                'name' => 'King Abdi',
+                'married' => 'true',
+                'birth_date' => '1990-01-01'
+                ])
+            ->assertSeeText("King Abdi")
+            ->assertSeeText("true")
+            ->assertSeeText("1990-01-01");
+    }
+
+    public function testInputOnly(){
+        $this
+            ->post('/input/input-only', [
+                'name' => [
+                    'first' => 'King',
+                    'last' => 'Abdi'
+                ],
+                'age' => 30,
+                'admin' => true
+                ])
+            ->assertSeeText("King")
+            ->assertSeeText("Abdi")
+            ->assertDontSeeText("age")
+            ->assertDontSeeText("admin");
+    }
+    public function testInputExcept(){
+        $this
+            ->post('/input/input-except', [
+                'name' => [
+                    'first' => 'King',
+                    'last' => 'Abdi'
+                ],
+                'age' => 30,
+                'admin' => true
+                ])
+            ->assertSeeText("King")
+            ->assertSeeText("Abdi")
+            ->assertSeeText("age")
+            ->assertDontSeeText("admin");
+    }
+
+    public function testDemoMerge(){
+        $this
+            ->post('/input/input-merge', [
+                'name' => [
+                    'first' => 'King',
+                    'last' => 'Abdi'
+                ],
+                'age' => 30,
+                'admin' => true
+                ])
+            ->assertSeeText("King")
+            ->assertSeeText("Abdi")
+            ->assertSeeText("age")
+            ->assertSeeText("false");
     }
 }

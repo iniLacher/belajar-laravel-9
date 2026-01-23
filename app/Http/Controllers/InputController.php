@@ -26,4 +26,32 @@ class InputController extends Controller
         $names = $request->input('products.*.name');
         return json_encode($names);
     }
+
+    public function InputType(Request $request): string{
+        $name = $request->input('name');
+        $married = $request->Boolean('married');
+        $birth_date = $request->Date('birth_date', 'Y-m-d');
+
+        return json_encode([
+            'name' => $name,
+            'married' => $married,
+            'birth_date' => $birth_date->format('Y-m-d'),
+        ]);
+    }
+
+    public function InputOnly(Request $request): string{
+        $input = $request->only(['name.first', 'name.last']);
+        return json_encode($input);
+    }
+
+    public function InputExcept(Request $request): string{
+        $input = $request->except(['admin']);
+        return json_encode($input);
+    }
+
+    public function demoMerge(Request $request): string {
+        $request->merge(['admin' => false]);
+        $user = $request->input();
+        return json_encode($user);
+    }
 }

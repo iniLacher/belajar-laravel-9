@@ -92,3 +92,7 @@ Route::post('/input/hello', [InputController::class, 'input']);
 Route::post('/input/hello/last', [InputController::class, 'helloFirstName']);
 Route::post('/input/hello/input', [InputController::class, 'helloInput']);
 Route::post('/input/hello/array', [InputController::class, 'helloArray']);
+Route::post('/input/input-type', [InputController::class, 'inputType']);
+Route::post('/input/input-only', [InputController::class, 'inputOnly']);
+Route::post('/input/input-except', [InputController::class, 'inputExcept']);
+Route::post('/input/input-merge', [InputController::class, 'demoMerge']);
