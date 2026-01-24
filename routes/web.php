@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
 use App\Http\Controllers\InputController;
+use App\Http\Controllers\FileController;
+use App\Http\Controllers\ResponseController;
 
 /*
 |--------------------------------------------------------------------------
@@ -96,3 +98,6 @@ Route::post('/input/input-type', [InputController::class, 'inputType']);
 Route::post('/input/input-only', [InputController::class, 'inputOnly']);
 Route::post('/input/input-except', [InputController::class, 'inputExcept']);
 Route::post('/input/input-merge', [InputController::class, 'demoMerge']);
+Route::post('/file/upload', [FileController::class, 'upload']);
+Route::get('/response/hello', [ResponseController::class, 'response']);
+Route::get('/response/header', [ResponseController::class, 'headerResponse']);
