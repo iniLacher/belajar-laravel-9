@@ -25,4 +25,33 @@ class ResponseControllerTest extends TestCase
             ->assertSeeText('Laravel Developer')
             ->assertSeeText('Fullstack Developer');
     }
+
+    public function testResponseView() {
+        $this->get('/response/view')
+            ->assertStatus(200)
+            ->assertSeeText('Response View King Abdi');
+    }
+
+    public function testResponseJson() {
+        $this->get('/response/json')
+            ->assertStatus(200)
+            ->assertJson([
+                'author' => 'King Abdi',
+                'jabatan' => 'Laravel Developer',
+                'keahlian' => 'Fullstack Developer'
+            ]);
+    }
+
+    public function testResponseFile() {
+        $this->get('/response/file')
+            ->assertStatus(200)
+            ->assertHeader('Content-Type', 'image/png');
+    }
+
+
+    public function testResponseDownload() {
+        $this->get('/response/download')
+            ->assertStatus(200)
+            ->assertDownload('king-abdi.png');
+    }
 }
