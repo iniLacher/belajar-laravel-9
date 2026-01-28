@@ -5,6 +5,7 @@ use App\Http\Controllers\FileController;
 use App\Http\Controllers\HelloController;
 use App\Http\Controllers\InputController;
 use App\Http\Controllers\CookieController;
+use App\Http\Controllers\RedirectController;
 use App\Http\Controllers\ResponseController;
 
 /*
@@ -109,3 +110,9 @@ Route::get('/response/json', [ResponseController::class, 'responseJson']);
 Route::get('/cookie/set', [CookieController::class, 'createCookie']);
 Route::get('/cookie/get', [CookieController::class, 'getCookie']);
 Route::get('/cookie/delete', [CookieController::class, 'deleteCookie']);
+Route::get('/redirect/from', [RedirectController::class, 'redirectFrom']);
+Route::get('/redirect/to', [RedirectController::class, 'redirectTo']);
+Route::get('/redirect/name', [RedirectController::class, 'redirectName'])->name('redirect-name');
+Route::get('/redirect/hello/{name}', [RedirectController::class, 'redirectHello'])->name('redirect-hello');
+Route::get('/redirect/action', [RedirectController::class, 'redirectAction'])->name('redirect-action');
+Route::get('/redirect/king-abdi', [RedirectController::class, 'redirectAway']);
