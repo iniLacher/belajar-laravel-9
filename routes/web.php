@@ -1,9 +1,13 @@
 <?php
 
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FileController;
+use App\Http\Controllers\FormController;
+use App\Http\Middleware\VerifyCsrfToken;
 use App\Http\Controllers\HelloController;
 use App\Http\Controllers\InputController;
+use App\Http\Middleware\ContohMiddleware;
 use App\Http\Controllers\CookieController;
 use App\Http\Controllers\RedirectController;
 use App\Http\Controllers\ResponseController;
@@ -91,28 +95,59 @@ Route::get('/redirect-prod/{id}', function($id){
 Route::get('/hello-controller/request', [HelloController::class, 'request']);
 Route::get('/hello-controller/{name}', [HelloController::class, 'hello']);
 
-Route::get('/input/hello', [InputController::class, 'input']);
-Route::post('/input/hello', [InputController::class, 'input']);
-Route::post('/input/hello/last', [InputController::class, 'helloFirstName']);
-Route::post('/input/hello/input', [InputController::class, 'helloInput']);
-Route::post('/input/hello/array', [InputController::class, 'helloArray']);
-Route::post('/input/input-type', [InputController::class, 'inputType']);
-Route::post('/input/input-only', [InputController::class, 'inputOnly']);
-Route::post('/input/input-except', [InputController::class, 'inputExcept']);
-Route::post('/input/input-merge', [InputController::class, 'demoMerge']);
-Route::post('/file/upload', [FileController::class, 'upload']);
-Route::get('/response/hello', [ResponseController::class, 'response']);
-Route::get('/response/header', [ResponseController::class, 'headerResponse']);
-Route::get('/response/file', [ResponseController::class, 'responseFile']);
-Route::get('/response/download', [ResponseController::class, 'responseDownload']);
-Route::get('/response/view', [ResponseController::class, 'responseView']);
-Route::get('/response/json', [ResponseController::class, 'responseJson']);
-Route::get('/cookie/set', [CookieController::class, 'createCookie']);
-Route::get('/cookie/get', [CookieController::class, 'getCookie']);
-Route::get('/cookie/delete', [CookieController::class, 'deleteCookie']);
-Route::get('/redirect/from', [RedirectController::class, 'redirectFrom']);
-Route::get('/redirect/to', [RedirectController::class, 'redirectTo']);
-Route::get('/redirect/name', [RedirectController::class, 'redirectName'])->name('redirect-name');
-Route::get('/redirect/hello/{name}', [RedirectController::class, 'redirectHello'])->name('redirect-hello');
-Route::get('/redirect/action', [RedirectController::class, 'redirectAction'])->name('redirect-action');
-Route::get('/redirect/king-abdi', [RedirectController::class, 'redirectAway']);
+Route::prefix('/input')->group(function() {
+    Route::get('/hello', [InputController::class, 'input']);
+    Route::post('/hello/last', [InputController::class, 'helloFirstName']);
+    Route::post('/hello/input', [InputController::class, 'helloInput']);
+    Route::post('/hello/array', [InputController::class, 'helloArray']);
+    Route::post('/input-type', [InputController::class, 'inputType']);
+    Route::post('/input-only', [InputController::class, 'inputOnly']);
+    Route::post('/input-except', [InputController::class, 'inputExcept']);
+    Route::post('/input-merge', [InputController::class, 'demoMerge']);
+    Route::post('/hello', [InputController::class, 'input']);
+});
+
+Route::post('/file/upload', [FileController::class, 'upload'])
+->withoutMiddleware([VerifyCsrfToken::class]);
+
+Route::prefix('/response')->group(function() {
+    Route::get('/hello', [ResponseController::class, 'response']);
+    Route::get('/header', [ResponseController::class, 'headerResponse']);
+    Route::get('/file', [ResponseController::class, 'responseFile']);
+    Route::get('/download', [ResponseController::class, 'responseDownload']);
+    Route::get('/view', [ResponseController::class, 'responseView']);
+    Route::get('/json', [ResponseController::class, 'responseJson']);
+});
+
+
+Route::controller(CookieController::class)->group(function() {
+Route::prefix('/cookie')->group(function() {
+     Route::get('/set', 'createCookie');
+     Route::get('/get', 'getCookie');
+     Route::get('/delete', 'deleteCookie');
+  });
+});
+
+Route::prefix('/redirect')->group(function() {
+    Route::get('/from', [RedirectController::class, 'redirectFrom']);
+    Route::get('/to', [RedirectController::class, 'redirectTo']);
+    Route::get('/name', [RedirectController::class, 'redirectName'])->name('redirect-name');
+    Route::get('/hello/{name}', [RedirectController::class, 'redirectHello'])->name('redirect-hello');
+    Route::get('/action', [RedirectController::class, 'redirectAction'])->name('redirect-action');
+    Route::get('/king-abdi', [RedirectController::class, 'redirectAway']);
+});
+
+
+
+Route::get('/middleware/api', function(){
+    return 'ok';
+})->middleware(['contoh:contoh-api-key,401']);
+Route::get('/middleware/group', function(){
+    return 'GROUP kingabdi';
+})->middleware(['kingabdi']);
+Route::get('/middleware/withparam', function(){
+    return 'ini wwith param';
+    })->middleware('contoh:iniparam,500');
+
+Route::get('/form', [FormController::class, 'form']);
+Route::post('/form', [FormController::class, 'submitForm']);
