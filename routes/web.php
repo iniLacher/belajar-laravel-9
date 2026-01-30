@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\ValidationExeption;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FileController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\HelloController;
 use App\Http\Controllers\InputController;
 use App\Http\Middleware\ContohMiddleware;
 use App\Http\Controllers\CookieController;
+use App\Http\Controllers\SessionController;
 use App\Http\Controllers\RedirectController;
 use App\Http\Controllers\ResponseController;
 
@@ -151,3 +153,30 @@ Route::get('/middleware/withparam', function(){
 
 Route::get('/form', [FormController::class, 'form']);
 Route::post('/form', [FormController::class, 'submitForm']);
+
+Route::get('/session/create', [SessionController::class, 'createSession']);
+Route::get('/session/get', [SessionController::class, 'getSession']);
+
+Route::get('/error/sample', function(){
+    throw new \Exception('ini error banget, pokoknya errrrrruuuuoorrr');
+});
+Route::get('/error/manual', function(){
+    report(new Exception('ini sample manual error'));
+});
+
+Route::get('/error/validation', function(){
+    throw new \App\Exceptions\ValidationExeption('validation error');
+});
+
+Route::get('/abort/404', function(){
+    abort(404);
+});
+Route::get('/abort/500', function(){
+    abort(500);
+});
+Route::get('/abort/403', function(){
+    abort(403);
+});
+Route::get('/abort/400', function(){
+    abort(400);
+});

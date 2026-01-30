@@ -2,8 +2,12 @@
 
 namespace App\Exceptions;
 
-use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use dump;
 use Throwable;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
+use App\Exceptions\ValidationExeption;
+use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 
 class Handler extends ExceptionHandler
 {
@@ -22,7 +26,7 @@ class Handler extends ExceptionHandler
      * @var array<int, class-string<\Throwable>>
      */
     protected $dontReport = [
-        //
+        \App\Exceptions\ValidationExeption::class
     ];
 
     /**
@@ -44,7 +48,11 @@ class Handler extends ExceptionHandler
     public function register()
     {
         $this->reportable(function (Throwable $e) {
-            //
+            dump($e);
+            return false;//jika pengen berhenti di sini dan tidak mengeksekusi reportable di bawah
+        });
+        $this->renderable(function (ValidationExeption $exption,Request $request) {
+            return response('Bad Request', 400);
         });
     }
 }
